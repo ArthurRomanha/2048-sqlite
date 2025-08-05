@@ -1,0 +1,247 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    background-color: #faf8ef;
+    color: #776e65;
+    box-sizing: border-box;
+}
+
+h1 {
+    font-size: 60px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 400px;
+    max-width: 90vw;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.scores {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.score-container {
+    background-color: #bbada0;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 18px;
+    color: white;
+    font-weight: bold;
+    min-width: 120px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#restart-button {
+    padding: 10px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    background-color: #8f7a66;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#restart-button:hover {
+    background-color: #9f8b79;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+#restart-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 10px;
+    width: 400px;
+    height: 400px;
+    max-width: 90vw;
+    background-color: #bbada0;
+    padding: 10px;
+    border-radius: 6px;
+    position: relative;
+    touch-action: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    aspect-ratio: 1;
+}
+
+.tile {
+    background-color: #cdc1b4;
+    border-radius: 3px;
+    font-size: 45px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #776e65;
+    position: relative;
+    transition: all 0.15s ease-in-out;
+    user-select: none;
+    aspect-ratio: 1;
+}
+
+.tile-2 { background-color: #eee4da; color: #776e65; }
+.tile-4 { background-color: #ede0c8; color: #776e65; }
+.tile-8 { background-color: #f2b179; color: #f9f6f2; }
+.tile-16 { background-color: #f59563; color: #f9f6f2; }
+.tile-32 { background-color: #f67c5f; color: #f9f6f2; }
+.tile-64 { background-color: #f65e3b; color: #f9f6f2; }
+.tile-128 { background-color: #edcf72; color: #f9f6f2; font-size: 35px; }
+.tile-256 { background-color: #edcc61; color: #f9f6f2; font-size: 35px; }
+.tile-512 { background-color: #edc850; color: #f9f6f2; font-size: 35px; }
+.tile-1024 { background-color: #edc53f; color: #f9f6f2; font-size: 25px; }
+.tile-2048 { background-color: #edc22e; color: #f9f6f2; font-size: 25px; box-shadow: 0 0 20px rgba(237, 194, 46, 0.5); }
+
+/* Higher value tiles */
+.tile-4096 { background-color: #3c3a32; color: #f9f6f2; font-size: 20px; }
+.tile-8192 { background-color: #3c3a32; color: #f9f6f2; font-size: 18px; }
+
+/* Animations */
+.tile-new {
+    animation: appear 0.2s ease-in-out;
+}
+
+.tile-merged {
+    animation: pop 0.2s ease-in-out;
+}
+
+@keyframes appear {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.instructions {
+    margin-top: 20px;
+    text-align: center;
+    color: #776e65;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 40px;
+        margin-bottom: 5px;
+    }
+    
+    .header {
+        width: 100%;
+        max-width: 320px;
+        justify-content: center;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .scores {
+        justify-content: center;
+    }
+    
+    .score-container {
+        font-size: 16px;
+        padding: 8px 12px;
+        min-width: 100px;
+    }
+    
+    #restart-button {
+        font-size: 16px;
+        padding: 8px 16px;
+    }
+    
+    #game-board {
+        width: 320px;
+        height: 320px;
+        grid-gap: 8px;
+        padding: 8px;
+    }
+    
+    .tile {
+        font-size: 32px;
+    }
+    
+    .tile-128, .tile-256, .tile-512 {
+        font-size: 25px;
+    }
+    
+    .tile-1024, .tile-2048 {
+        font-size: 18px;
+    }
+    
+    .tile-4096, .tile-8192 {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 360px) {
+    .header {
+        max-width: 280px;
+    }
+    
+    #game-board {
+        width: 280px;
+        height: 280px;
+    }
+    
+    .tile {
+        font-size: 28px;
+    }
+    
+    .tile-128, .tile-256, .tile-512 {
+        font-size: 20px;
+    }
+    
+    .tile-1024, .tile-2048 {
+        font-size: 16px;
+    }
+    
+    .tile-4096, .tile-8192 {
+        font-size: 12px;
+    }
+}
+
+/* Fontes: */
+/* 1. https://github.com/Ilverism/Public-Portfolio */
